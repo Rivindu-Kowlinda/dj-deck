@@ -1,0 +1,207 @@
+.hardware-label {
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 1.1px;
+  color: #a6a9a5;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.knob-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  user-select: none;
+  min-width: 0;
+  gap: 1px;
+}
+.knob-label {
+  white-space: nowrap;
+}
+.knob-wrap {
+  width: calc(var(--knob-size) + 13px);
+  height: calc(var(--knob-size) + 13px);
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 50%;
+  outline-offset: 3px;
+}
+.knob-wrap:focus-visible {
+  outline: 1px solid var(--control-color);
+}
+.knob-scale {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.knob-cap {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border-radius: 50%;
+  background: linear-gradient(140deg, #393c3b 0%, #262827 35%, #131514 80%);
+  border: 1px solid #414440;
+  box-shadow:
+    0 3px 4px #000b,
+    0 0 0 2px #090b0a,
+    inset 0 1px 1px #ffffff26;
+  will-change: transform;
+}
+.knob-cap:after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #ffffff08;
+  border-radius: 50%;
+}
+.knob-cap i {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 3px;
+  width: 2px;
+  height: 10px;
+  background: var(--control-color);
+  box-shadow: 0 0 2px #000;
+  border-radius: 1px;
+}
+.knob-value {
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+  font-size: 8px;
+  line-height: 10px;
+  color: #858a84;
+  min-height: 10px;
+  white-space: nowrap;
+}
+.is-adjusting .knob-value {
+  color: #e1e5d9;
+}
+.hardware-fader {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  outline-offset: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.hardware-fader.vertical {
+  width: 37px;
+  height: 131px;
+  padding: 10px 0;
+}
+.hardware-fader.horizontal {
+  height: 34px;
+  width: 100%;
+  padding: 0 10px;
+}
+.fader-marks {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+}
+.vertical .fader-marks {
+  inset: 10px 0;
+  flex-direction: column;
+}
+.vertical .fader-marks i {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #74766d 0 7px,
+    transparent 7px calc(100% - 7px),
+    #74766d calc(100% - 7px)
+  );
+}
+.horizontal .fader-marks {
+  inset: 0 10px;
+  flex-direction: row;
+}
+.horizontal .fader-marks i {
+  height: 100%;
+  width: 1px;
+  background: linear-gradient(
+    #74766d 0 5px,
+    transparent 5px calc(100% - 5px),
+    #74766d calc(100% - 5px)
+  );
+}
+.fader-marks .center-mark {
+  filter: brightness(1.6);
+}
+.fader-slot {
+  position: absolute;
+  background: #070908;
+  border: 1px solid #333732;
+  box-shadow: inset 0 1px 4px #000;
+  border-radius: 2px;
+}
+.vertical .fader-slot {
+  width: 6px;
+  left: calc(50% - 3px);
+  top: 10px;
+  bottom: 10px;
+}
+.horizontal .fader-slot {
+  height: 6px;
+  top: calc(50% - 3px);
+  left: 10px;
+  right: 10px;
+}
+.fader-cap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: linear-gradient(#3e413e, #232622 30%, #191c19 80%, #323632);
+  border: 1px solid #55594f;
+  border-radius: 2px;
+  box-shadow:
+    0 3px 4px #000b,
+    inset 0 1px #ffffff12;
+}
+.vertical .fader-cap {
+  width: 29px;
+  height: 19px;
+  top: var(--fader-position);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+}
+.horizontal .fader-cap {
+  height: 27px;
+  width: 20px;
+  left: var(--fader-position);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: row;
+}
+.vertical .fader-cap i {
+  width: 23px;
+  height: 1px;
+  background: #73776d;
+  box-shadow: 0 1px #0c0e0b;
+}
+.horizontal .fader-cap i {
+  height: 21px;
+  width: 1px;
+  background: #73776d;
+  box-shadow: 1px 0 #0c0e0b;
+}
+.fader-cap i:nth-child(2) {
+  background: #d9dcd2;
+}
+.signal-meter {
+  width: 7px;
+  height: 126px;
+  display: block;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.signal-meter.stereo {
+  width: 18px;
+}
